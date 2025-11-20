@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthyBites — Food for Better Health</title>
+  <meta name="description" content="Improve health through balanced meals. Health check, recipe lists, step-by-step cooking and nutrition info." />
+  <style>
+    :root{
+      --bg:#fbfbfd; --card:#ffffff; --muted:#6b7280; --accent:#16a34a; --glass: rgba(255,255,255,0.6);
+      --radius:14px; --maxw:1100px; --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f7fff7 0%, #fbfbfd 60%);color:#0f172a;line-height:1.5}
+    .wrap{max-width:var(--maxw);margin:30px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7dd3a6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    nav a{margin:0 8px;color:var(--muted);text-decoration:none;font-weight:600}
+    nav a.active{color:var(--accent)}
+
+    main{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+
+    /* Home card */
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 22px rgba(10,10,20,0.06)}
+    .hero{display:flex;gap:20px;align-items:center}
+    .hero-left{flex:1}
+    .hero h1{margin:0;font-size:26px}
+    .hero p{color:var(--muted);margin-top:8px}
+
+    .featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+    .recipe-card{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.95),var(--glass));border:1px solid rgba(15,23,42,0.04)}
+    .recipe-card h3{margin:0 0 8px 0}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef7ef;color:var(--accent);font-weight:700;font-size:12px}
+
+    /* Health Check */
+    .health-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .conditions{display:flex;flex-wrap:wrap;gap:8px}
+    .cond{padding:10px 12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:transparent;cursor:pointer}
+    .cond.selected{background:var(--accent);color:white;border-color:transparent}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;font-weight:700;border:none;cursor:pointer}
+
+    /* Recipe list */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+    /* Detail */
+    .detail-steps{counter-reset:step;display:flex;flex-direction:column;gap:14px}
+    .step{display:flex;gap:12px;align-items:flex-start}
+    .step .num{width:36px;height:36px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Flow diagram */
+    .flow-wrap{display:flex;justify-content:center;padding:18px}
+
+    footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){.health-grid{grid-template-columns:1fr}} 
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">HB</div>
+        <div>
+          <div style="font-weight:800">HealthyBites</div>
+          <div style="font-size:13px;color:var(--muted)">Food for better health — everyone.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" class="nav-link active" data-target="home">Home</a>
+        <a href="#check" class="nav-link" data-target="check">Health Check</a>
+        <a href="#recipes" class="nav-link" data-target="recipes">Recipes</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="card page">
+        <div class="hero">
+          <div class="hero-left">
+            <h1>Improve your health through balanced meals</h1>
+            <p>This project connects everyday food choices with sustainable development goals (SDGs) — especially SDG 2 (Zero Hunger) and SDG 3 (Good Health & Well‑being). Find recipes tailored to your condition and nutritional goals.</p>
+            <div style="margin-top:12px"><a class="btn" data-goto="check">Start Health Check</a></div>
+          </div>
+          <div style="width:320px">
+            <svg viewBox="0 0 320 200" width="100%" height="100%">
+              <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+              <rect x="6" y="6" rx="12" width="308" height="188" fill="url(#g)" opacity="0.12"/>
+              <text x="26" y="40" font-weight="700" font-size="16">HealthyBites</text>
+              <text x="26" y="64" font-size="12" fill="#274552">Home → Health Check → Recipes → Detail</text>
+            </svg>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px">Featured recipes</h2>
+        <div class="featured-grid" id="featured">
+          <!-- filled by JS -->
+        </div>
+
+        <div class="flow-wrap">
+          <!-- Flow diagram (SVG) -->
+          <svg width="90%" height="80" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+                <path d="M0 0 L10 5 L0 10 z" fill="#0f172a" />
+              </marker>
+            </defs>
+            <g font-family="Inter, sans-serif" font-size="14">
+              <rect x="20" y="30" rx="12" width="180" height="50" fill="#ffffff" stroke="#e6f4ea"/>
+              <text x="110" y="62" text-anchor="middle" fill="#0f172a">Home</text>
+              <rect x="260" y="30" rx="12" width="200" height="50" fill="#ffffff" stroke="#e6f4ea"/>
+              <text x="360" y="62" text-anchor="middle" fill="#0f172a">Health Check</text>
+              <rect x="540" y="30" rx="12" width="190" height="50" fill="#ffffff" stroke="#e6f4ea"/>
+              <text x="635" y="62" text-anchor="middle" fill="#0f172a">Recipes</text>
+              <rect x="810" y="30" rx="12" width="140" height="50" fill="#ffffff" stroke="#e6f4ea"/>
+              <text x="880" y="62" text-anchor="middle" fill="#0f172a">Detail</text>
+
+              <line x1="200" y1="55" x2="260" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+              <line x1="460" y1="55" x2="540" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+              <line x1="730" y1="55" x2="810" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- HEALTH CHECK -->
+      <section id="check" class="card page" style="display:none">
+        <h2>Health Check</h2>
+        <p class="muted">Choose how you feel now — we'll recommend balanced meals that can help.</p>
+        <div class="health-grid" style="margin-top:12px">
+          <div>
+            <div class="conditions" id="conditions">
+              <!-- options added by JS -->
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn" id="run-check">Recommend Meals</button>
+            </div>
+          </div>
+          <aside class="card" style="height:100%">
+            <h3>Quick tips</h3>
+            <ul style="color:var(--muted);padding-left:18px">
+              <li>Balanced meals combine vegetables, lean protein, whole grains, and healthy fats.</li>
+              <li>Hydration and sleep matter — recipes include hydration suggestions when relevant.</li>
+              <li>Portion sizes and ingredient substitutions appear on the detail page.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3>Recommended for you</h3>
+          <div id="check-results" class="list-grid" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- RECIPES -->
+      <section id="recipes" class="card page" style="display:none">
+        <h2>Recipe List</h2>
+        <p style="color:var(--muted)">Browse recipes by health goal</p>
+        <div style="margin-top:12px">
+          <div class="filters" id="goal-filters">
+            <!-- goal buttons by JS -->
+          </div>
+          <div class="list-grid" id="recipe-list" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <!-- DETAIL -->
+      <section id="detail" class="card page" style="display:none">
+        <button class="btn" id="back-to-list">← Back to Recipes</button>
+        <div id="detail-content" style="margin-top:12px"></div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> HealthyBites — Food for Better Health • Aligns with SDG 2 & SDG 3
+    </footer>
+  </div>
+
+  <script>
+    // --- Sample data ---
+    const RECIPES = [
+      {id:'r1',title:'Salmon & Quinoa Bowl',tags:['Heart Health','High blood pressure','Low energy'],time:30,cal:520,ingredients:['salmon','quinoa','spinach','avocado','lemon'],steps:['Cook quinoa','Pan-sear salmon','Assemble bowl with greens, quinoa, salmon, avocado','Dress with lemon & olive oil'],notes:'Omega-3 rich, good for heart.'},
+      {id:'r2',title:'Ginger Turmeric Soup',tags:['Reduce Stress','Improve Immunity','Poor sleep'],time:25,cal:180,ingredients:['ginger','turmeric','carrot','onion','garlic','vegetable broth'],steps:['Sauté aromatics','Add vegetables & broth','Simmer 15 min','Blend to smooth if desired'],notes:'Anti-inflammatory and soothing.'},
+      {id:'r3',title:'Chickpea & Veggie Salad',tags:['Improve Immunity','Low energy','Reduce Stress'],time:12,cal:340,ingredients:['chickpeas','tomato','cucumber','parsley','olive oil','lemon'],steps:['Rinse chickpeas','Chop veggies','Mix and dress'],notes:'High fiber and plant protein.'},
+      {id:'r4',title:'Overnight Oats with Berries',tags:['Poor sleep','Low energy'],time:10,cal:330,ingredients:['rolled oats','milk','berries','chia seeds','honey'],steps:['Mix in jar','Refrigerate overnight','Top with berries'],notes:'Slow-release carbs for steady energy.'}
+    ];
+
+    const CONDITIONS = ['Fatigue','Stress','High blood pressure','Low energy','Poor sleep'];
+
+    // --- Utilities & rendering ---
+    function el(tag,cls='',html=''){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
+
+    // Navigation
+    document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();goTo(a.dataset.target);}));
+    document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',ev=>{const t=b.dataset.goto;goTo(t);}));
+
+    function goTo(page){document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+      document.getElementById(page).style.display='block';
+      document.querySelectorAll('.nav-link').forEach(n=>n.classList.toggle('active',n.dataset.target===page));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // Populate featured
+    const featuredEl = document.getElementById('featured');
+    RECIPES.slice(0,3).forEach(r=>{
+      const c = el('div','recipe-card');
+      c.innerHTML = `<h3>${r.title}</h3><div style="font-size:13px;color:var(--muted)">${r.time} min • ${r.cal} kcal</div><div style="margin-top:8px"><span class='tag'>${r.tags[0]}</span></div><div style='margin-top:10px'><button class='btn' data-open='${r.id}'>View</button></div>`;
+      featuredEl.appendChild(c);
+    });
+
+    // Conditions UI
+    const condWrap = document.getElementById('conditions');
+    CONDITIONS.forEach(name=>{
+      const b = el('div','cond',name);
+      b.addEventListener('click',()=>{b.classList.toggle('selected')});
+      condWrap.appendChild(b);
+    });
+
+    // Recipe list by goal
+    const goals = Array.from(new Set(RECIPES.flatMap(r=>r.tags))).sort();
+    const goalFilters = document.getElementById('goal-filters');
+    goals.forEach(g=>{
+      const btn = el('button','cond',g);
+      btn.addEventListener('click',()=>{filterByGoal(g);});
+      goalFilters.appendChild(btn);
+    });
+
+    const recipeListEl = document.getElementById('recipe-list');
+    function renderRecipeCards(list,targetEl){targetEl.innerHTML='';
+      list.forEach(r=>{
+        const c = el('div','recipe-card');
+        c.innerHTML = `<h3>${r.title}</h3><div style="font-size:13px;color:var(--muted)">${r.time} min • ${r.cal} kcal</div><div style="margin-top:8px">${r.tags.map(t=>`<span class='tag'>${t}</span>`).join(' ')}</div><div style='margin-top:10px'><button class='btn' data-open='${r.id}'>Open</button></div>`;
+        targetEl.appendChild(c);
+      });
+    }
+
+    // Filter function
+    function filterByGoal(goal){const out = RECIPES.filter(r=>r.tags.includes(goal)); renderRecipeCards(out,recipeListEl); goTo('recipes');}
+
+    // Health check logic (simple mapping)
+    document.getElementById('run-check').addEventListener('click',()=>{
+      const selected = Array.from(document.querySelectorAll('#conditions .cond.selected')).map(e=>e.textContent);
+      const results = RECIPES.filter(r=>r.tags.some(t=>selected.includes(t)));
+      const target = document.getElementById('check-results');
+      if(selected.length===0){target.innerHTML='<div style="color:var(--muted)">Please select one or more conditions.</div>';return}
+      renderRecipeCards(results,target);
+      goTo('check');
+    });
+
+    // Open detail
+    document.addEventListener('click',e=>{
+      const id = e.target.dataset.open;
+      if(id){openDetail(id);} 
+    });
+
+    function openDetail(id){const r = RECIPES.find(x=>x.id===id); if(!r) return; const c = document.getElementById('detail-content');
+      c.innerHTML = `<h2>${r.title}</h2><div style='color:var(--muted)'>${r.time} min • ${r.cal} kcal</div><div style='margin-top:12px'><strong>Ingredients</strong><ul>${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul></div><div style='margin-top:8px'><strong>Steps</strong><div class='detail-steps'>${r.steps.map((s,i)=>`<div class='step'><div class='num'>${i+1}</div><div>${s}</div></div>`).join('')}</div></div><div style='margin-top:10px'><strong>Nutrition & Tips</strong><p style='color:var(--muted)'>${r.notes}</p></div><div style='margin-top:12px'><button class='btn' id='save-meal'>Save to My Plan</button></div>`;
+      document.getElementById('back-to-list').onclick = ()=>{goTo('recipes')};
+      goTo('detail');
+    }
+
+    // Back to list button
+    document.getElementById('back-to-list').addEventListener('click',()=>goTo('recipes'));
+
+    // Load initial recipe list
+    renderRecipeCards(RECIPES,recipeListEl);
+    // Open buttons wiring for featured
+    document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>openDetail(e.target.dataset.open)));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Improve UX: clicking links on cards from render uses delegated listener
+    document.addEventListener('click',function(e){
+      if(e.target.matches('[data-open]')){
+        const id = e.target.getAttribute('data-open'); openDetail(id);
+      }
+    });
+
+    // Accessibility small tweaks
+    document.querySelectorAll('.cond').forEach(c=>{c.setAttribute('role','button');c.setAttribute('tabindex','0');c.addEventListener('keydown',ev=>{if(ev.key==='Enter') c.click()})});
+
+    // Start on home
+    goTo('home');
+  </script>
+</body>
+</html>
