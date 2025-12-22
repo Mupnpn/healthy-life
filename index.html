@@ -1,292 +1,788 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>HealthyBites — Food for Better Health</title>
-  <meta name="description" content="Improve health through balanced meals. Health check, recipe lists, step-by-step cooking and nutrition info." />
-  <style>
-    :root{
-      --bg:#fbfbfd; --card:#ffffff; --muted:#6b7280; --accent:#16a34a; --glass: rgba(255,255,255,0.6);
-      --radius:14px; --maxw:1100px; --gap:18px;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#f7fff7 0%, #fbfbfd 60%);color:#0f172a;line-height:1.5}
-    .wrap{max-width:var(--maxw);margin:30px auto;padding:24px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Life - Personalized Recipe</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Chart.js for the Nutrition Chart feature -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Load Inter (Default Font) and Comfortaa/Afacad Flux (Slide Fonts for Styling) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7dd3a6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
-    nav a{margin:0 8px;color:var(--muted);text-decoration:none;font-weight:600}
-    nav a.active{color:var(--accent)}
-
-    main{display:grid;grid-template-columns:1fr;gap:var(--gap)}
-
-    /* Home card */
-    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 22px rgba(10,10,20,0.06)}
-    .hero{display:flex;gap:20px;align-items:center}
-    .hero-left{flex:1}
-    .hero h1{margin:0;font-size:26px}
-    .hero p{color:var(--muted);margin-top:8px}
-
-    .featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
-    .recipe-card{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.95),var(--glass));border:1px solid rgba(15,23,42,0.04)}
-    .recipe-card h3{margin:0 0 8px 0}
-    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef7ef;color:var(--accent);font-weight:700;font-size:12px}
-
-    /* Health Check */
-    .health-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
-    .conditions{display:flex;flex-wrap:wrap;gap:8px}
-    .cond{padding:10px 12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:transparent;cursor:pointer}
-    .cond.selected{background:var(--accent);color:white;border-color:transparent}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;font-weight:700;border:none;cursor:pointer}
-
-    /* Recipe list */
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-    .list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-
-    /* Detail */
-    .detail-steps{counter-reset:step;display:flex;flex-direction:column;gap:14px}
-    .step{display:flex;gap:12px;align-items:flex-start}
-    .step .num{width:36px;height:36px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:700}
-
-    /* Flow diagram */
-    .flow-wrap{display:flex;justify-content:center;padding:18px}
-
-    footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
-
-    /* Responsive */
-    @media (max-width:880px){.health-grid{grid-template-columns:1fr}} 
-  </style>
+    <style>
+        /* Custom styles */
+        :root {
+            --color-green: #2e7d32; /* Dark Green (Health/Nature) */
+            --color-orange: #ef6c00; /* Dark Orange (Energy/Happiness) */
+            --color-light-green: #e8f5e9;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Light background */
+        }
+        .text-comfortaa {
+            font-family: 'Comfortaa', cursive;
+        }
+        .btn-primary {
+            background-color: var(--color-orange);
+            color: white;
+            border-radius: 9999px; /* Full rounded */
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #fb8c00;
+        }
+    </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="logo">HB</div>
-        <div>
-          <div style="font-weight:800">HealthyBites</div>
-          <div style="font-size:13px;color:var(--muted)">Food for better health — everyone.</div>
-        </div>
+
+<body class="scroll-smooth">
+<!-- Navigation Bar -->
+<nav class="bg-white shadow-lg sticky top-0 z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <a href="#" class="text-2xl font-bold text-comfortaa text-[var(--color-green)]">
+          Healthy Life<span class="text-[var(--color-orange)]">.</span>
+        </a>
       </div>
-      <nav>
-        <a href="#home" class="nav-link active" data-target="home">Home</a>
-        <a href="#check" class="nav-link" data-target="check">Health Check</a>
-        <a href="#recipes" class="nav-link" data-target="recipes">Recipes</a>
-      </nav>
-    </header>
+
+      <!-- Menu -->
+      <div class="hidden sm:flex sm:space-x-8 sm:items-center">
+
+        <a href="#home"
+           class="text-gray-500 hover:text-[var(--color-orange)] px-3 py-2 rounded-md text-sm font-medium"
+           data-i18n="nav_home">
+          Home
+        </a>
+
+        <a href="#health-check"
+           class="text-gray-500 hover:text-[var(--color-orange)] px-3 py-2 rounded-md text-sm font-medium"
+           data-i18n="nav_health">
+          Health Check
+        </a>
+
+        <a href="#recipes"
+           class="text-gray-500 hover:text-[var(--color-orange)] px-3 py-2 rounded-md text-sm font-medium"
+           data-i18n="nav_recipes">
+          Recipes
+        </a>
+
+        <a href="#about"
+           class="text-gray-500 hover:text-[var(--color-orange)] px-3 py-2 rounded-md text-sm font-medium"
+           data-i18n="nav_about">
+          About
+        </a>
+
+        <!-- Language Buttons -->
+        <div class="flex items-center space-x-2">
+          <button id="btn-en" class="lang-btn">EN</button>
+          <button id="btn-zh" class="lang-btn">中文</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+
 
     <main>
-      <!-- HOME -->
-      <section id="home" class="card page">
-        <div class="hero">
-          <div class="hero-left">
-            <h1>Improve your health through balanced meals</h1>
-            <p>This project connects everyday food choices with sustainable development goals (SDGs) — especially SDG 2 (Zero Hunger) and SDG 3 (Good Health & Well‑being). Find recipes tailored to your condition and nutritional goals.</p>
-            <div style="margin-top:12px"><a class="btn" data-goto="check">Start Health Check</a></div>
-          </div>
-          <div style="width:320px">
-            <svg viewBox="0 0 320 200" width="100%" height="100%">
-              <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
-              <rect x="6" y="6" rx="12" width="308" height="188" fill="url(#g)" opacity="0.12"/>
-              <text x="26" y="40" font-weight="700" font-size="16">HealthyBites</text>
-              <text x="26" y="64" font-size="12" fill="#274552">Home → Health Check → Recipes → Detail</text>
-            </svg>
-          </div>
-        </div>
-
-        <h2 style="margin-top:18px">Featured recipes</h2>
-        <div class="featured-grid" id="featured">
-          <!-- filled by JS -->
-        </div>
-
-        <div class="flow-wrap">
-          <!-- Flow diagram (SVG) -->
-          <svg width="90%" height="80" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
-                <path d="M0 0 L10 5 L0 10 z" fill="#0f172a" />
-              </marker>
-            </defs>
-            <g font-family="Inter, sans-serif" font-size="14">
-              <rect x="20" y="30" rx="12" width="180" height="50" fill="#ffffff" stroke="#e6f4ea"/>
-              <text x="110" y="62" text-anchor="middle" fill="#0f172a">Home</text>
-              <rect x="260" y="30" rx="12" width="200" height="50" fill="#ffffff" stroke="#e6f4ea"/>
-              <text x="360" y="62" text-anchor="middle" fill="#0f172a">Health Check</text>
-              <rect x="540" y="30" rx="12" width="190" height="50" fill="#ffffff" stroke="#e6f4ea"/>
-              <text x="635" y="62" text-anchor="middle" fill="#0f172a">Recipes</text>
-              <rect x="810" y="30" rx="12" width="140" height="50" fill="#ffffff" stroke="#e6f4ea"/>
-              <text x="880" y="62" text-anchor="middle" fill="#0f172a">Detail</text>
-
-              <line x1="200" y1="55" x2="260" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-              <line x1="460" y1="55" x2="540" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-              <line x1="730" y1="55" x2="810" y2="55" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            </g>
-          </svg>
-        </div>
-      </section>
-
-      <!-- HEALTH CHECK -->
-      <section id="check" class="card page" style="display:none">
-        <h2>Health Check</h2>
-        <p class="muted">Choose how you feel now — we'll recommend balanced meals that can help.</p>
-        <div class="health-grid" style="margin-top:12px">
-          <div>
-            <div class="conditions" id="conditions">
-              <!-- options added by JS -->
+        <!-- 1. Home Section -->
+        <section id="home" class="py-20 md:py-32 bg-[var(--color-light-green)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 data-i18n="hero_title" class="text-6xl md:text-8xl font-extrabold text-comfortaa text-[var(--color-green)] leading-tight">
+                    Eat Smart, Live Healthy.
+                </h1>
+                <p data-i18n="hero_text" class="mt-4 text-xl md:text-2xl font-light text-gray-700 max-w-3xl mx-auto">
+                    A personalized recipe platform for everyone who are seeking balanced, quick, and nutritious meals based on their specific health goals.
+                </p>
+                <div class="mt-10">
+                    <a data-i18n="start_btn" href="#health-check" class="btn-primary text-lg inline-block shadow-xl transform hover:scale-105 transition duration-300">
+                        Start Your Health Check <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
             </div>
-            <div style="margin-top:12px">
-              <button class="btn" id="run-check">Recommend Meals</button>
+        </section>
+
+<!-- 2. Health Check & Personalized Suggestions -->
+<section id="health-check" class="py-16 md:py-24">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 md:p-12 rounded-xl shadow-2xl border border-gray-100">
+
+    <h2 class="text-4xl text-comfortaa font-bold text-[var(--color-green)] mb-6 border-b-2 border-[var(--color-orange)] pb-2">
+      <i class="fa-solid fa-notes-medical mr-3"></i>
+      <span data-i18n="health_title">1. Health & Goal Check</span>
+    </h2>
+
+    <p class="mb-8 text-gray-600" data-i18n="health_desc">
+      Enter your data to calculate your BMI, BMR, and TDEE. Then select your goal.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+
+      <!-- Left -->
+      <div class="md:col-span-3 space-y-8">
+
+        <!-- BMI -->
+        <div>
+          <h3 class="text-2xl font-semibold text-[var(--color-orange)] mb-4">
+            <i class="fa-solid fa-weight-scale mr-2"></i>
+            <span data-i18n="bmi_title">Calculate Your BMI</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700" data-i18n="weight">
+                Weight (kg)
+              </label>
+             <input
+                type="number"
+                id="weight"
+                data-i18n-placeholder="ph_weight"
+                placeholder="e.g., 65"
+                class="mt-1 block w-full rounded-md border-gray-300 p-2 border"
+                />
+
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700" data-i18n="height">
+                Height (cm)
+              </label>
+              <input
+                type="number"
+                id="height"
+                data-i18n-placeholder="ph_height"
+                placeholder="e.g., 175"
+                class="mt-1 block w-full rounded-md border-gray-300 p-2 border"
+                />
+
             </div>
           </div>
-          <aside class="card" style="height:100%">
-            <h3>Quick tips</h3>
-            <ul style="color:var(--muted);padding-left:18px">
-              <li>Balanced meals combine vegetables, lean protein, whole grains, and healthy fats.</li>
-              <li>Hydration and sleep matter — recipes include hydration suggestions when relevant.</li>
-              <li>Portion sizes and ingredient substitutions appear on the detail page.</li>
-            </ul>
-          </aside>
         </div>
 
-        <div style="margin-top:18px">
-          <h3>Recommended for you</h3>
-          <div id="check-results" class="list-grid" style="margin-top:12px"></div>
-        </div>
-      </section>
+        <!-- BMR -->
+        <div>
+          <h3 class="text-2xl font-semibold text-[var(--color-orange)] mb-4">
+            <i class="fa-solid fa-fire-flame-curved mr-2"></i>
+            <span data-i18n="bmr_title">Estimate Daily Caloric Needs</span>
+          </h3>
 
-      <!-- RECIPES -->
-      <section id="recipes" class="card page" style="display:none">
-        <h2>Recipe List</h2>
-        <p style="color:var(--muted)">Browse recipes by health goal</p>
-        <div style="margin-top:12px">
-          <div class="filters" id="goal-filters">
-            <!-- goal buttons by JS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700" data-i18n="age">
+                Age (years)
+              </label>
+              <input type="number" id="age" class="mt-1 block w-full rounded-md border p-2">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700" data-i18n="gender">
+                Gender
+              </label>
+              <select id="gender" class="mt-1 block w-full rounded-md border p-2 bg-white">
+                <option value="male" data-i18n="male">Male</option>
+                <option value="female" data-i18n="female">Female</option>
+              </select>
+            </div>
           </div>
-          <div class="list-grid" id="recipe-list" style="margin-top:8px"></div>
         </div>
-      </section>
 
-      <!-- DETAIL -->
-      <section id="detail" class="card page" style="display:none">
-        <button class="btn" id="back-to-list">← Back to Recipes</button>
-        <div id="detail-content" style="margin-top:12px"></div>
-      </section>
+        <button onclick="calculateBMIandTDEE()" class="btn-primary w-full mt-4 text-lg">
+          <span data-i18n="analyze">Analyze Health Data</span>
+        </button>
+      </div>
 
+      <!-- Right -->
+      <div class="md:col-span-2 bg-[var(--color-light-green)] p-6 rounded-lg">
+        <h3 class="text-2xl font-semibold text-[var(--color-green)] mb-4" data-i18n="result">
+          Your Results
+        </h3>
+
+        <p id="bmi-status" data-i18n="status">
+          Status: Please enter your data.
+        </p>
+
+        <h3 class="text-xl font-semibold text-[var(--color-orange)] mt-6 mb-3" data-i18n="goal">
+          My Goal Is...
+        </h3>
+
+        <select id="health-goal" class="block w-full rounded-md border p-2 bg-white">
+          <option value="all" data-i18n="goal_all">Show All Recipes</option>
+          <option value="loss" data-i18n="goal_loss">Weight Loss</option>
+          <option value="gain" data-i18n="goal_gain">Muscle Gain</option>
+          <option value="balanced" data-i18n="goal_balanced">Balanced Diet</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+        
+        <!-- 3. Recipe List (Filtered by Goal) -->
+        <section id="recipes" class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl text-comfortaa font-bold text-[var(--color-green)] mb-10 border-b-2 border-[var(--color-orange)] pb-2">
+                    <i class="fa-solid fa-utensils mr-3"></i> 2. Recommended Recipes
+                </h2>
+
+                <div id="recipe-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Recipes will be dynamically inserted here -->
+                </div>
+
+                <div id="no-recipes-message" class="text-center p-10 text-xl text-gray-500 hidden">
+                    No recipes found for this goal. Try selecting a different goal!
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Nutrition Visualization & Menu Plan -->
+        <section id="nutrition-plan" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl text-comfortaa font-bold text-[var(--color-green)] mb-10 border-b-2 border-[var(--color-orange)] pb-2">
+                    <i class="fa-solid fa-chart-pie mr-3"></i> 3. Nutrition & Daily Plan
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Nutrition Chart (Chart.js) -->
+                    <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-[var(--color-orange)] mb-4">Daily Nutritional Breakdown (Mock)</h3>
+                        <canvas id="nutritionChart"></canvas>
+                        <p class="text-sm text-gray-500 mt-4">
+                            *This chart represents a healthy, balanced daily target.
+                        </p>
+                    </div>
+
+                    <!-- Daily Menu Plan -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-[var(--color-orange)] mb-4"><i class="fa-solid fa-calendar-day mr-2"></i> Your Quick Menu Plan</h3>
+                        <p class="text-gray-600 mb-6">Here is a simple, balanced meal plan for today:</p>
+                        <ul class="space-y-4">
+                            <li class="bg-[var(--color-light-green)] p-4 rounded-lg flex items-center shadow-md">
+                                <i class="fa-solid fa-sun text-2xl text-[var(--color-green)] mr-4"></i>
+                                <div>
+                                    <span class="font-bold">Breakfast:</span> Overnight Oats with Berries (Balanced)
+                                </div>
+                            </li>
+                            <li class="bg-gray-100 p-4 rounded-lg flex items-center shadow-md">
+                                <i class="fa-solid fa-burger text-2xl text-[var(--color-green)] mr-4"></i>
+                                <div>
+                                    <span class="font-bold">Lunch:</span> Simple Chicken and Veggie Stir-fry (Muscle Gain)
+                                </div>
+                            </li>
+                            <li class="bg-[var(--color-light-green)] p-4 rounded-lg flex items-center shadow-md">
+                                <i class="fa-solid fa-moon text-2xl text-[var(--color-green)] mr-4"></i>
+                                <div>
+                                    <span class="font-bold">Dinner:</span> Lentil Soup with Whole Wheat Bread (Weight Loss)
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. About/Mission -->
+        <section id="about" class="py-16 md:py-24 bg-[var(--color-green)] text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl text-comfortaa font-bold mb-10 border-b-2 border-white pb-2">
+                    Our Mission
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 bg-white/10 rounded-xl shadow-lg">
+                        <i class="fa-solid fa-bullseye text-3xl text-[var(--color-orange)] mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">Addressing the Problem</h3>
+                        <p class="text-sm opacity-90">
+                            Many people face unbalanced nutrition and poor dietary habits due to busy schedules and limited cooking knowledge. We provide the quick, tech-based solution needed.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-white/10 rounded-xl shadow-lg">
+                        <i class="fa-solid fa-heart-pulse text-3xl text-[var(--color-orange)] mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">SDG Alignment: Goal 3 & 12</h3>
+                        <p class="text-sm opacity-90">
+                            By promoting healthier eating and dietary planning, we directly contribute to 'Good Health and Well-being' for all ages, especially young adults.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-white/10 rounded-xl shadow-lg">
+                        <i class="fa-solid fa-recycle text-3xl text-[var(--color-orange)] mb-3"></i>
+                        <h3 class="text-xl font-semibold mb-2">Expected Effect: Less Waste</h3>
+                        <p class="text-sm opacity-90">
+                            Our menu planning encourages cooking at home with specific, balanced ingredients, naturally leading to a reduction in food waste.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer>
-      © <span id="year"></span> HealthyBites — Food for Better Health • Aligns with SDG 2 & SDG 3
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Healthy Life Project. All rights reserved.</p>
+            <p class="mt-2 text-gray-400">Designed with <i class="fa-solid fa-heart text-red-500"></i> for everyone's health. Ver 0.3.4</p>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    // --- Sample data ---
-    const RECIPES = [
-      {id:'r1',title:'Salmon & Quinoa Bowl',tags:['Heart Health','High blood pressure','Low energy'],time:30,cal:520,ingredients:['salmon','quinoa','spinach','avocado','lemon'],steps:['Cook quinoa','Pan-sear salmon','Assemble bowl with greens, quinoa, salmon, avocado','Dress with lemon & olive oil'],notes:'Omega-3 rich, good for heart.'},
-      {id:'r2',title:'Ginger Turmeric Soup',tags:['Reduce Stress','Improve Immunity','Poor sleep'],time:25,cal:180,ingredients:['ginger','turmeric','carrot','onion','garlic','vegetable broth'],steps:['Sauté aromatics','Add vegetables & broth','Simmer 15 min','Blend to smooth if desired'],notes:'Anti-inflammatory and soothing.'},
-      {id:'r3',title:'Chickpea & Veggie Salad',tags:['Improve Immunity','Low energy','Reduce Stress'],time:12,cal:340,ingredients:['chickpeas','tomato','cucumber','parsley','olive oil','lemon'],steps:['Rinse chickpeas','Chop veggies','Mix and dress'],notes:'High fiber and plant protein.'},
-      {id:'r4',title:'Overnight Oats with Berries',tags:['Poor sleep','Low energy'],time:10,cal:330,ingredients:['rolled oats','milk','berries','chia seeds','honey'],steps:['Mix in jar','Refrigerate overnight','Top with berries'],notes:'Slow-release carbs for steady energy.'}
-    ];
+    <script>
+        // --- DATA: Mock Recipe Database ---
+        const recipes = [
+            { id: 1, title: "Overnight Oats with Berries", description: "A quick, high-fiber breakfast perfect for busy mornings.", tags: ["loss", "quick", "vegitarian", "slim"], macros: "Carbs: High, Protein: Low", 
+             calories: "378 kcal", image: "images/overnight-oats.jpg", 
+             time: "8 hours 5 mins",
+             ingredients: "½ cup quick or old fashioned oats, (such as Quaker Oats), uncooked \n ½ cup nonfat milk \n ½ cup nonfat plain Greek yogurt \n 1 cup fresh mixed berries and fruit \n 1 teaspoon chia seeds (Optional)",
+             servings: "1",
+             directions: "Add oats to the container of choice; pour in milk. \n Layer in Greek yogurt, chia seeds, and mixed berries and fruit. \n Refrigerate 8 hours to overnight." },
+            
+            { id: 2, title: "Simple Chicken Stir-fry", description: "High protein and full of vegetables. customizable with any leftover veggies.", tags: ["gain", "balanced", "quick"], macros: "Protein: High, Fat: Low", 
+             calories: "344 kcal", image: "images/simplechicken.jpg",
+             time: "40 mins",
+             ingredients: "2 cups water \n 1 cup white rice \n ⅓ cup low-sodium soy sauce, or to taste \n ⅛ cup brown sugar \n ½ tablespoon cornstarch \n ½ tablespoon minced fresh ginger \n ½ tablespoon minced garlic \n ⅛ teaspoon red chili flakes \n 1 ½ skinless, boneless chicken breast halves (thinly sliced) \n 1 tablespoon sesame oil (divided) \n ½ head broccoli (broken into florets) \n ½ onion (cut into large chunks) \n ½ cup sliced carrots \n ½ (8 ounce) can sliced water chestnuts (drained) \n ½ green bell pepper (cut into matchsticks)",
+             servings: "3",
+             directions: "Gather all ingredients. \n Bring water and rice to a boil in a saucepan over high heat. Reduce heat to medium-low, cover, and simmer until rice is tender, and liquid has been absorbed, 20 to 25 minutes. \n Meanwhile, combine soy sauce, brown sugar, and cornstarch in a medium glass or ceramic bowl; stir until smooth. \n Stir in ginger, garlic, and red pepper flakes; add chicken and stir to coat. Cover and marinate in the refrigerator for at least 15 minutes. \n Heat 1 tablespoon sesame oil in a wok or large skillet over medium-high heat. Add broccoli, onion, carrots, water chestnuts, and bell pepper; cook and stir until just tender, about 5 minutes. \n Transfer vegetables into a dish; set aside. \n Heat remaining 1 tablespoon sesame oil in the same wok or skillet over medium-high heat. Add chicken, reserving marinade, and cook until just browned, about 2 minutes per side. \n Stir in vegetables and reserved marinade. Bring to a boil; cook and stir until chicken is no longer pink in the center and vegetables are tender, 5 to 7 minutes. \n Serve over rice." },
+            
+            { id: 3, title: "Lentil Soup", description: "A warm, filling, and low-calorie vegetarian option.", tags: ["loss", "balanced", "vegitarian", "slim"], macros: "Fiber: High, Fat: Low", 
+             calories: "349 kcal", image: "images/lentilsoup.jpg",
+             time: "1 hour",
+             ingredients: "⅛ cup olive oil \n ½ onion (chopped) \n 1 carrots (diced) \n 1 stalks celery (chopped) \n 1 cloves garlic (minced) \n ½ bay leaf \n ½ teaspoon dried oregano \n ½ teaspoon dried basil \n 1 cup dried lentils \n 4 cups water \n ½ (14.5 ounce) can crushed tomatoes \n ¼ cup spinach (rinsed and thinly sliced) \n 1 tablespoon red wine vinegar \n salt to taste \n ground black pepper to taste",
+             servings: "4",
+             directions: "Gather the ingredients. \n  Heat oil in a large soup pot over medium heat. Add onions, carrots, and celery; cook and stir until onion is tender, 3 to 5 minutes. \n Stir in garlic, bay leaf, oregano, and basil; cook for 2 minutes. \n Stir in lentils, and add water and tomatoes. Bring to a boil. Reduce heat and let simmer until lentils are tender, about 40 minutes. \n  When ready to serve, stir in spinach and cook until it wilts. \n Stir in vinegar and season with salt and pepper; taste and adjust as needed. \n Serve hot and enjoy! " },
+            
+            { id: 4, title: "Tuna & Avocado Wrap", description: "Healthy fats and protein for a fast, nutritious lunch.", tags: ["balanced", "quick", "slim", "vegitarian"], macros: "Protein: High, Fat: Med", 
+             calories: "229 kcal", image: "images/tunaavocado.jpg",
+             time: "10 mins",
+             ingredients: "2 (5 oz) cans Albacore tuna (drained) \n 1 avocado \n 2 Tbsp Chili sauce \n 1 Tbsp dijon mustard \n 2 to 3 Tbsp celery (finely chopped) \n 2 Tbsp red onion (finely chopped) \n 2 green onions (chopped) \n 1 Tbsp fresh cilantro (chopped) \n Salt and pepper (to taste) \n 2 heaping cups leafy green lettuce \n 1 cup raw veggies thinly sliced into matchsticks \n 4 (8 inch) whole wheat tortillas \n (Options) cucumber, red bell pepper and carrots",
+             servings: "4",
+             directions: "Chop veggies. Chop the celery, red onion, green onion and cilantro to mix with the tuna. Thinly slice the cucumber, red bell pepper and carrots into matchsticks to add into the wraps. \n Make spicy tuna. In a small bowl, mash together the tuna and avocado, until combined. Stir in the sriracha, dijon mustard, celery, red onion, green onions, cilantro and salt and pepper, mixing well. \n Assemble wraps. To assemble wraps, top each tortilla with leafy greens, sliced veggies and divide the spicy tuna mixture evenly among the wraps. Tightly roll up the tortillas. Slice and enjoy!" },
+            
+            { id: 5, title: "Spicy Tofu & Rice Bowl", description: "Vegetarian high-protein option for sustained energy.", tags: ["gain", "balanced", "vegitarian", "slim"], macros: "Protein: High, Carbs: Med", 
+             calories: "310 kcal", image: "images/Spicytofu.jpg",
+             time: "40 mins",
+             ingredients: "2-3 cups cooked rice (we used jasmine rice) (½ cup -¾ cup per serving) \n 8 ounces of firm tofu (extra-firm tofu works too) \n 3 tablespoons cornstarch or potato starch \n 1–2 tablespoons gochujang \n 1 tablespoon soy sauce or low-sodium gf tamari \n 1 tablespoon maple syrup \n 1 teaspoon salt \n 1 teaspoon soy sauce or low-sodium gf tamari \n 3 tablespoons rice wine vinegar \n 1 tablespoon sugar (honey or maple) \n 1 tablespoon toasted sesame oil \n 2 cups cucumber (sliced into thick rounds or 1/2 moons) \n 1 scallion (sliced thin) \n 1/2– 1 teaspoon Gochugaru Korean chili pepper flakes (spicy but not super hot, start with less and add more to taste)",
+             servings: "4",
+             directions: "If making Jasmine rice start that now. \n Prep the Tofu:  Using your hands, break tofu apart into roughly one-inch pieces. (The ragged edges help crisp up the tofu and soak up more sauce, if you prefer cubes go for it!) Place a clean dish towel or paper towel on a plate and spread tofu out in one layer on the towel to absorb excess moisture. \n Make the sauce. In a small bowl mix together gochujang paste, soy sauce, and maple syrup. Set aside. \n Make the Crispy Gochujan Tofu. Remove the towel from the tofu and season with salt and pepper. Sprinkle with cornstarch (or potato starch) and toss to coat evenly.Heat up a skillet to medium-high heat, add 1-2 tablespoons oil to coat the pan. Fry the tofu in one layer: put it in the pan and leave it for about 5 minutes (don't try to move it!) over medium heat until it develops a crust and naturally releases. Use a spatula to flip the pieces over and cook another 4-5 minutes. Stir the pieces around to get the sides of the tofu. Stir in the gochujang sauce, you can do this in a separate bowl or directly in the pan. Turn off the heat and set aside. \n Step5. Make the Korean Cucumber Salad (do this ahead!). In a colander, toss cucumbers with 1 teaspoon of salt and set over a plate for 30 minutes. (See notes for skipping this step). In a bowl whisk together the soy sauce, rice vinegar, honey, sesame oil, scallions and Gochogaru flakes. Lightly rinse the cucumber slices and use a kitchen towel to blot and dry. With the cucumbers in a bowl, add 1/2 of the dressing to the bowl and mix. Reserve the remaining dressing to add to the bowls if they need extra sauce for the rice. \n Assemble the bowls. Spoon the warm rice into bowls, top with crispy Korean Tofu and the Korean cucumber salad. Add kimchi, toasted sesame seeds and fresh cilantro. Serve with extra dressing." },
+           
+            { id: 6, title: "Grilled Salmon & Asparagus", description: "Excellent source of Omega-3s and lean protein.", tags: ["loss", "gain", "vegitarian", "slim"], macros: "Protein: High, Fat: High (Healthy)", 
+             calories: "231 kcal", image: "images/grilledsalmon.jpg",
+             time: "20 mins",
+             ingredients: "1 pound thin asparagus \n 1 pound salmon, wild caught if possible \n 2 tablespoons olive oil \n Kosher salt and fresh ground black pepper \n Lemon \n Minced fresh herbs (like chives, mint or thyme), for garnish",
+             servings: "4",
+             directions: "Allow salmon to come to room temperature. \n Preheat the oven to 425°F. Line a baking sheet with foil. \n Trim the asparagus. Place it on the baking sheet and toss it with 2 tablespoon olive oil (this also oils the foil). Sprinkle with ½ teaspoon kosher salt and fresh ground black pepper. \n Pat the salmon dry and place it on the foil. Drizzle it with 1 teaspoon olive oil. Sprinkle the salmon with ½ teaspoon kosher salt and fresh ground black pepper. Place asparagus around the salmon. Slice the lemon into wheels and place them on top of the asparagus (but not the salmon). Squeeze juice from the two ends of the lemon onto the tray. Then add the chopped fresh herbs on top of everything. \n Bake 9 to 12 minutes until the asparagus is tender at the thickest part, and the salmon is just tender and pink at the center (the internal temperature should be between 125 to 130°F in the center for done). If the salmon is done before the asparagus (the asparagus is thick), remove it from the tray and continue cooking just the asparagus until tender. " },
+           
+            { id: 7, title: "Quick Egg Scramble", description: "Ready in 5 minutes! Essential morning protein.", tags: ["gain", "quick", "vegitarian", "slim"], macros: "Protein: High, Fat: Med", 
+             calories: "182 kcal", image: "images/eggscramble.jpg", 
+             time: "2 mins",
+             ingredients: "4 eggs \n 2 tbsp milk \n 1/4 tsp salt \n 2 grinds black pepper \n 1 tbsp / 15g butter \n (Optional) 4 slices bread ",
+             servings: "4",
+             directions: "Whisk the eggs, milk, salt and pepper \n Melt butter in a non stick pan or well seasoned skillet over medium heat (or medium low if your stove is strong) \n Add egg mixture, wait 5 seconds (for the base to just start setting) then start leisurely (not frantically!) running a rubber spatula or flat edge wooden spoon in long strokes back and forth across the pan, and around the edges. This technique pushes the cooked egg off the base and piles them up (which creates those beautiful soft curds you see) and lets the raw egg spread out into the pan to cook \n After 30 seconds, also start gently folding the eggs over (ie scoop and gently flip). Keep pushing/folding for 60 seconds total cook time or until raw runny egg no longer spreads out onto the pan and you have a pile of soft, custardy egg, ever so slightly underdone \n Remove from the stove, stir / fold for another 10 seconds or until cooked to your taste. If you want it cooked more, return it to the stove briefly. Photo below shows the eggs just off the stove, ready for serving." },
+        ];
 
-    const CONDITIONS = ['Fatigue','Stress','High blood pressure','Low energy','Poor sleep'];
+        
 
-    // --- Utilities & rendering ---
-    function el(tag,cls='',html=''){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
+      function calculateBMIandTDEE() {
+    // Get ALL Inputs
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const age = parseInt(document.getElementById('age').value);
+    const gender = document.getElementById('gender').value;
+    const activityFactor = parseFloat(document.getElementById('activity-level').value); // New input
 
-    // Navigation
-    document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();goTo(a.dataset.target);}));
-    document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',ev=>{const t=b.dataset.goto;goTo(t);}));
+    // Get Result Elements
+    const bmiResult = document.getElementById('bmi-result');
+    const bmiStatus = document.getElementById('bmi-status');
+    const bmrResult = document.getElementById('bmr-result');
+    const tdeeResult = document.getElementById('tdee-result'); // New result element
+    const alertBox = document.getElementById('alert-box');
 
-    function goTo(page){document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-      document.getElementById(page).style.display='block';
-      document.querySelectorAll('.nav-link').forEach(n=>n.classList.toggle('active',n.dataset.target===page));
-      window.scrollTo({top:0,behavior:'smooth'});
+    // --- Validation ---
+    if (isNaN(weight) || isNaN(height) || isNaN(age) || weight <= 0 || height <= 0 || age <= 0) {
+        alertBox.textContent = 'Please enter valid positive values for Weight, Height, and Age.';
+        alertBox.className = 'mt-6 p-4 text-sm rounded-lg text-center font-medium bg-red-100 text-red-700';
+        alertBox.classList.remove('hidden');
+        bmiResult.textContent = 'N/A';
+        bmiStatus.textContent = 'Status: Please enter your data.';
+        bmrResult.textContent = 'N/A';
+        tdeeResult.textContent = 'N/A';
+        return;
+    } else {
+        alertBox.classList.add('hidden');
     }
 
-    // Populate featured
-    const featuredEl = document.getElementById('featured');
-    RECIPES.slice(0,3).forEach(r=>{
-      const c = el('div','recipe-card');
-      c.innerHTML = `<h3>${r.title}</h3><div style="font-size:13px;color:var(--muted)">${r.time} min • ${r.cal} kcal</div><div style="margin-top:8px"><span class='tag'>${r.tags[0]}</span></div><div style='margin-top:10px'><button class='btn' data-open='${r.id}'>View</button></div>`;
-      featuredEl.appendChild(c);
-    });
+    // --- 1. BMI Calculation ---
+    // BMI = weight (kg) / (height (m) * height (m))
+    const heightMeters = height / 100;
+    const bmi = weight / (heightMeters * heightMeters);
+    
+    // Display BMI Result and Status
+    bmiResult.textContent = bmi.toFixed(2);
+    let statusText = '';
+    if (bmi < 18.5) {
+        statusText = 'Underweight';
+    } else if (bmi >= 18.5 && bmi < 25) {
+        statusText = 'Normal weight';
+    } else if (bmi >= 25 && bmi < 30) {
+        statusText = 'Overweight';
+    } else {
+        statusText = 'Obesity';
+    }
+    bmiStatus.textContent = `Status: ${statusText}`;
 
-    // Conditions UI
-    const condWrap = document.getElementById('conditions');
-    CONDITIONS.forEach(name=>{
-      const b = el('div','cond',name);
-      b.addEventListener('click',()=>{b.classList.toggle('selected')});
-      condWrap.appendChild(b);
-    });
 
-    // Recipe list by goal
-    const goals = Array.from(new Set(RECIPES.flatMap(r=>r.tags))).sort();
-    const goalFilters = document.getElementById('goal-filters');
-    goals.forEach(g=>{
-      const btn = el('button','cond',g);
-      btn.addEventListener('click',()=>{filterByGoal(g);});
-      goalFilters.appendChild(btn);
-    });
+    // --- 2. BMR Calculation (Mifflin-St Jeor Equation) ---
+    let bmr;
+    if (gender === 'male') {
+        // BMR = (10 * W) + (6.25 * H) - (5 * A) + 5
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+    } else {
+        // BMR = (10 * W) + (6.25 * H) - (5 * A) - 161
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+    }
+    
+    // Display BMR Result
+          bmrResult.textContent = `${bmr.toFixed(0)} kcal`;
+    
 
-    const recipeListEl = document.getElementById('recipe-list');
-    function renderRecipeCards(list,targetEl){targetEl.innerHTML='';
-      list.forEach(r=>{
-        const c = el('div','recipe-card');
-        c.innerHTML = `<h3>${r.title}</h3><div style="font-size:13px;color:var(--muted)">${r.time} min • ${r.cal} kcal</div><div style="margin-top:8px">${r.tags.map(t=>`<span class='tag'>${t}</span>`).join(' ')}</div><div style='margin-top:10px'><button class='btn' data-open='${r.id}'>Open</button></div>`;
-        targetEl.appendChild(c);
-      });
+    // --- 3. TDEE Calculation ---
+    // TDEE = BMR * Activity Factor
+          const tdee = bmr * activityFactor;
+    
+
+          // Display TDEE Result
+          tdeeResult.textContent = `${tdee.toFixed(0)} kcal`; 
+          
+          // Automatically scroll to recipes after check
+            setTimeout(() => {
+                document.getElementById('recipes').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+      
+            filterRecipes(); // Re-filter based on potential user intention implied by BMI
+        }
+
+        // --- RECIPE DISPLAY & FILTERING ---
+        function renderRecipes(filteredRecipes) {
+            const container = document.getElementById('recipe-list-container');
+            const noMessage = document.getElementById('no-recipes-message');
+            container.innerHTML = '';
+
+            if (filteredRecipes.length === 0) {
+                container.classList.add('hidden');
+                noMessage.classList.remove('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            noMessage.classList.add('hidden');
+
+            filteredRecipes.forEach(recipe => {
+                const tagIcons = {
+                "balanced": "fa-seedling",
+                "loss": "fa-fire",
+                "gain": "fa-dumbbell",
+                "quick": "fa-stopwatch",
+                "slim": "fa-carrot", 
+                "vegitarian": "fa-leaf",
+                "all": "fa-spoon", 
+            };
+
+                const tagsHtml = recipe.tags.map(tag => `
+                    <span class="text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 flex items-center">
+                        <i class="fa-solid ${tagIcons[tag] || 'fa-tag'} mr-1"></i> ${tag.charAt(0).toUpperCase() + tag.slice(1)}
+                    </span>
+                `).join('');
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-xl hover:scale-[1.02]">
+                        <div class="p-6">
+                            <div class="flex items-center space-x-2 mb-3">
+                                ${tagsHtml}
+                            </div>
+                            <h3 class="text-2xl font-semibold text-comfortaa text-[var(--color-green)] mb-2">${recipe.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4">${recipe.description}</p>
+                            
+                            <div class="mb-4">
+                            <img src="${recipe.image}" alt="Photo of ${recipe.title}" class="recipe-card-image w-full h-48 object-cover rounded-lg shadow-md">
+                            </div>
+                            
+                            <div class="text-sm text-gray-500 mb-4 border-t pt-3">
+                                <p class="font-bold text-gray-700"><i class="fa-solid fa-bolt mr-1 text-[var(--color-orange)]"></i> Calories: ${recipe.calories}</p>
+                                <p class="font-bold text-gray-700"><i class="fa-solid fa-list-ul mr-1 text-[var(--color-orange)]"></i> ${recipe.macros}</p>
+                                <p class="font-bold text-gray-700"><i class="fa-solid fa-clock mr-1 text-[var(--color-orange)]"></i> Times: ${recipe.time}</p>
+                            </div>
+
+                            <button onclick="openRecipeModal(${recipe.id})" class="mt-2 btn-primary w-full text-center text-sm inline-block py-2 px-4 shadow-lg">
+                            View Details <i class="fa-solid fa-circle-info ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
     }
 
-    // Filter function
-    function filterByGoal(goal){const out = RECIPES.filter(r=>r.tags.includes(goal)); renderRecipeCards(out,recipeListEl); goTo('recipes');}
+        function filterRecipes() {
+        const selectedGoal = document.getElementById('health-goal').value;
 
-    // Health check logic (simple mapping)
-    document.getElementById('run-check').addEventListener('click',()=>{
-      const selected = Array.from(document.querySelectorAll('#conditions .cond.selected')).map(e=>e.textContent);
-      const results = RECIPES.filter(r=>r.tags.some(t=>selected.includes(t)));
-      const target = document.getElementById('check-results');
-      if(selected.length===0){target.innerHTML='<div style="color:var(--muted)">Please select one or more conditions.</div>';return}
-      renderRecipeCards(results,target);
-      goTo('check');
-    });
+        const filtered = recipes.filter(recipe => {
+            if (selectedGoal === 'all') {
+                return true;
+            }
+            return recipe.tags.includes(selectedGoal);
+        });
 
-    // Open detail
-    document.addEventListener('click',e=>{
-      const id = e.target.dataset.open;
-      if(id){openDetail(id);} 
-    });
-
-    function openDetail(id){const r = RECIPES.find(x=>x.id===id); if(!r) return; const c = document.getElementById('detail-content');
-      c.innerHTML = `<h2>${r.title}</h2><div style='color:var(--muted)'>${r.time} min • ${r.cal} kcal</div><div style='margin-top:12px'><strong>Ingredients</strong><ul>${r.ingredients.map(i=>`<li>${i}</li>`).join('')}</ul></div><div style='margin-top:8px'><strong>Steps</strong><div class='detail-steps'>${r.steps.map((s,i)=>`<div class='step'><div class='num'>${i+1}</div><div>${s}</div></div>`).join('')}</div></div><div style='margin-top:10px'><strong>Nutrition & Tips</strong><p style='color:var(--muted)'>${r.notes}</p></div><div style='margin-top:12px'><button class='btn' id='save-meal'>Save to My Plan</button></div>`;
-      document.getElementById('back-to-list').onclick = ()=>{goTo('recipes')};
-      goTo('detail');
+        renderRecipes(filtered);
     }
 
-    // Back to list button
-    document.getElementById('back-to-list').addEventListener('click',()=>goTo('recipes'));
+    // --- MODAL & NUTRITION CHART FUNCTIONS ---
 
-    // Load initial recipe list
-    renderRecipeCards(RECIPES,recipeListEl);
-    // Open buttons wiring for featured
-    document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>openDetail(e.target.dataset.open)));
+    let recipeModal; // Variable to hold the modal instance
 
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Function to set up and show the modal with recipe details
+    function openRecipeModal(recipeId) {
+        const recipe = recipes.find(r => r.id === recipeId);
+        if (!recipe) return;
 
-    // Improve UX: clicking links on cards from render uses delegated listener
-    document.addEventListener('click',function(e){
-      if(e.target.matches('[data-open]')){
-        const id = e.target.getAttribute('data-open'); openDetail(id);
-      }
+        // Populate the modal content
+        document.getElementById('modal-title').textContent = recipe.title;
+        document.getElementById('modal-image').src = recipe.image;
+        document.getElementById('modal-description').textContent = recipe.description;
+        document.getElementById('modal-calories').textContent = recipe.calories;
+        document.getElementById('modal-macros').textContent = recipe.macros;
+        document.getElementById('modal-time').textContent = recipe.time;
+        document.getElementById('modal-servings').textContent = recipe.servings;
+        
+        const formattedIngredients = recipe.ingredients.split('\n').filter(line => line.trim() !== '').map(line => `<li class="mb-1">${line.trim()}</li>`).join('');
+        document.getElementById('modal-ingredients-list').innerHTML = `<ul class="list-disc list-inside space-y-1">${formattedIngredients}</ul>`;
+        
+        
+        // Format directions (replace \n with <br>)
+        const formattedDirections = recipe.directions.split('\n').map(line => `<li class="mb-2">${line.trim()}</li>`).join('');
+        document.getElementById('modal-directions-list').innerHTML = `<ol class="list-decimal list-inside space-y-2">${formattedDirections}</ol>`;
+
+
+        // Show the modal
+        recipeModal.classList.remove('hidden');
+        recipeModal.setAttribute('aria-hidden', 'false');
+    }
+
+    // Function to close the modal
+    function closeRecipeModal() {
+        recipeModal.classList.add('hidden');
+        recipeModal.setAttribute('aria-hidden', 'true');
+    }
+
+
+        
+    // Chart initialization (runs on page load)
+ //   function initializeNutritionChart() {
+       // const ctx = document.getElementById('nutritionChart').getContext('2d');
+      //  new Chart(ctx, {
+        //    type: 'doughnut',
+          //  data: {
+            //    labels: ['Carbs', 'Protein', 'Fats'],
+              //  datasets: [{
+                //    label: 'Daily Macro Goals (EER)',
+                  //  data: [45, 30, 25], // Example Ratios (45% Carbs, 30% Protein, 25% Fat)
+                    //backgroundColor: [
+                      //  'rgba(239, 108, 0, 0.8)', // Orange
+                        //'rgba(46, 125, 50, 0.8)', // Dark Green
+                        //'rgba(170, 170, 170, 0.8)' // Gray
+                    //],
+                    //borderColor: [
+                    //    '#fff',
+                      //  '#fff',
+                        //'#fff'
+                    //],
+                    //borderWidth: 1
+                //}]
+            //},
+            //options: {
+            //    responsive: true,
+              //  plugins: {
+                //    legend: {
+                  //      position: 'top',
+                    //},
+                    //title: {
+                      //  display: false,
+                    //}
+                //}
+            //},
+        //});
+    //}
+
+
+
+
+
+        
+        // 2. ゴールに応じたPFCバランス（炭水化物/タンパク質/脂質）の定義
+const goalSettings = {
+    "loss":   { ratio: [40, 40, 20], label: "Low Carb / High Protein" },
+    "gain":   { ratio: [50, 30, 20], label: "High Carb / High Protein" },
+    "balanced":      { ratio: [50, 20, 30], label: "Standard Balanced" },
+    "slim":      { ratio: [45, 25, 30], label: "Lean Focus" },
+    "vegetarian":    { ratio: [55, 20, 25], label: "Plant-based Balance" }
+};
+
+let nutritionChart; // チャートのインスタンス保持用
+
+// 3. メイン更新関数（計算後にこれを呼び出す）
+function updateDashboard(tdee, healthGoal) {
+    // A. グラフの更新
+    const setting = goalSettings[userGoal] || goalSettings["balanced"];
+    updateNutritionChart(setting.ratio, tdee);
+
+    // B. おすすめメニューの抽出
+    // ユーザーのゴールタグが含まれるレシピをフィルタリング
+    const recommended = recipes.filter(r => r.tags.includes(healthGoal));
+    
+    // 最大3つまで表示。足りない場合は全体から補充
+    const displayMeals = [...recommended, ...recipes].slice(0, 3);
+    
+    const menuList = document.querySelector('#nutrition-plan ul');
+    const mealIcons = ['fa-sun', 'fa-burger', 'fa-moon'];
+    const mealLabels = ['Breakfast', 'Lunch', 'Dinner'];
+
+    menuList.innerHTML = ''; // 一旦空にする
+
+    displayMeals.forEach((meal, index) => {
+        const li = document.createElement('li');
+        li.className = `${index % 2 === 0 ? 'bg-[var(--color-light-green)]' : 'bg-gray-100'} p-4 rounded-lg flex items-center shadow-md`;
+        li.innerHTML = `
+            <i class="fa-solid ${mealIcons[index]} text-2xl text-[var(--color-green)] mr-4"></i>
+            <div>
+                <span class="font-bold">${mealLabels[index]}:</span> ${meal.name}
+                <span class="text-xs ml-2 bg-white px-2 py-1 rounded border text-gray-500">${healthGoal}</span>
+            </div>
+        `;
+        menuList.appendChild(li);
     });
 
-    // Accessibility small tweaks
-    document.querySelectorAll('.cond').forEach(c=>{c.setAttribute('role','button');c.setAttribute('tabindex','0');c.addEventListener('keydown',ev=>{if(ev.key==='Enter') c.click()})});
+    // テキストの更新
+    document.querySelector('#nutrition-plan p').innerText = `Based on your TDEE (${tdee} kcal) and goal: ${healthGoal.toUpperCase()}`;
+}
 
-    // Start on home
-    goTo('home');
-  </script>
+// 4. チャート初期化・更新関数
+function updateNutritionChart(ratios, tdee) {
+    const ctx = document.getElementById('nutritionChart').getContext('2d');
+    
+    // すでにチャートがあれば破壊して再作成（データの更新）
+    if (nutritionChart) {
+        nutritionChart.destroy();
+    }
+
+    nutritionChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: [`Carbs (${ratios[0]}%)`, `Protein (${ratios[1]}%)`, `Fats (${ratios[2]}%)`],
+            datasets: [{
+                data: ratios,
+                backgroundColor: ['rgba(239, 108, 0, 0.8)', 'rgba(46, 125, 50, 0.8)', 'rgba(170, 170, 170, 0.8)'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                // 中央にTDEEを表示する等のカスタムも可能
+            }
+        }
+    });
+}
+
+// テスト実行（本来はフォーム送信時などに呼び出す）
+window.onload = () => {
+    // 例：TDEEが2000で、ゴールが"weight loss"の場合
+    updateDashboard(2000, "weight loss"); 
+};
+
+
+
+
+
+
+
+        
+    // --- Initialize on DOM Load ---
+    document.addEventListener('DOMContentLoaded', (event) => {
+        // Find and set up the modal element
+        recipeModal = document.getElementById('recipe-modal');
+        // Initial render of all recipes
+        filterRecipes(); 
+        // Initial setup of the chart
+        initializeNutritionChart();
+    });
+
+</script>
+
+
+
+    
+<div id="recipe-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 hidden transition-opacity duration-300" aria-modal="true" aria-hidden="true" role="dialog">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform transition-all duration-300">
+            
+            <div class="flex justify-between items-center p-6 border-b border-gray-200 sticky top-0 bg-white z-10">
+                <h3 id="modal-title" class="text-3xl font-bold text-comfortaa text-[var(--color-green)]">Recipe Title</h3>
+                <button onclick="closeRecipeModal()" class="text-gray-400 hover:text-gray-600 transition" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div>
+                    <img id="modal-image" src="" alt="Recipe Image" class="w-full h-64 object-cover rounded-lg shadow-md mb-4">
+                    
+                    <h4 class="text-xl font-semibold text-[var(--color-orange)] mb-2">Summary</h4>
+                    <p id="modal-description" class="text-gray-700 mb-4"></p>
+                    
+                    <div class="space-y-2 p-4 bg-gray-100 rounded-lg">
+                        <p class="font-bold text-gray-700"><i class="fa-solid fa-bolt mr-2 text-[var(--color-orange)]"></i> Calories: <span id="modal-calories">N/A</span></p>
+                        <p class="font-bold text-gray-700"><i class="fa-solid fa-list-ul mr-2 text-[var(--color-orange)]"></i> Macros: <span id="modal-macros">N/A</span></p>
+                        <p class="font-bold text-gray-700"><i class="fa-solid fa-clock mr-2 text-[var(--color-orange)]"></i> Time: <span id="modal-time">N/A</span></p>
+                        <p class="font-bold text-gray-700"><i class="fa-solid fa-users mr-2 text-[var(--color-orange)]"></i> Servings: <span id="modal-servings">N/A</span></p>
+                    </div>
+                </div>
+
+
+
+                
+                <div class="mt-8">
+                        <h4 class="text-xl font-semibold text-[var(--color-orange)] mb-3"><i class="fa-solid fa-bowl-food mr-2"></i> Ingredients</h4>
+                        <div id="modal-ingredients-list" class="text-gray-700 text-base">
+                            </div>
+                </div>
+          
+
+
+                
+                <div>
+                    <h4 class="text-xl font-semibold text-[var(--color-orange)] mb-3"><i class="fa-solid fa-list-ol mr-2"></i> Directions</h4>
+      https://github.com/Yuka0203/HL/tree/main/images              <div id="modal-directions-list" class="text-gray-700 text-base">
+                        </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-200 text-right">
+                <button onclick="closeRecipeModal()" class="btn-primary py-2 px-6">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
+

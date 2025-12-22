@@ -1,0 +1,19 @@
+:root {
+ --color-green: #2e7d32;
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid var(--color-green);
+  color: var(--color-green);
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+  background-color: var(--color-green);
+  color: white;
+}
